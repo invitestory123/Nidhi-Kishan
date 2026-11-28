@@ -32,40 +32,15 @@ async function main() {
     process.exit(1);
   }
 
-  // 3. Try to get the SSR-rendered HTML by calling the built server
-  //    We spawn the nitro server, hit it, grab the HTML, then kill it.
-  let html = null;
-  try {
-    const serverEntry = path.join(__dirname, ".output", "server", "index.mjs");
-    if (existsSync(serverEntry)) {
-      // Dynamically import the nitro handler (it exports a fetch-compatible handler)
-      // On Windows we must use a file:// URL for dynamic import
-      const serverUrl = new URL(`file:///${serverEntry.replace(/\\/g, "/")}`).href;
-      const { handler } = await import(serverUrl);
-      if (handler) {
-        const req = new Request("http://localhost/", { method: "GET", headers: { host: "localhost" } });
-        const res = await handler(req);
-        if (res && res.ok) {
-          html = await res.text();
-          console.log("✓ SSR-rendered index.html obtained from nitro handler");
-        }
-      }
-    }
-  } catch (err) {
-    console.warn("⚠ Could not get SSR HTML from nitro handler:", err.message);
-  }
+  // 3. Generate static index.html shell with hashed asset links from dist/assets
+  const { readdir } = await import("node:fs/promises");
+  const assets = await readdir(path.join(dist, "assets"));
+  const jsFile = assets.find((f) => f.startsWith("index") && f.endsWith(".js")) ??
+                 assets.find((f) => f.endsWith(".js")) ?? "";
+  const routesFile = assets.find((f) => f.startsWith("routes") && f.endsWith(".js")) ?? "";
+  const cssFile = assets.find((f) => f.endsWith(".css")) ?? "";
 
-  // 4. Fallback: generate a minimal but complete HTML shell
-  if (!html) {
-    // Find the hashed JS/CSS filenames from dist/assets/
-    const { readdir } = await import("node:fs/promises");
-    const assets = await readdir(path.join(dist, "assets"));
-    const jsFile = assets.find((f) => f.startsWith("index") && f.endsWith(".js")) ??
-                   assets.find((f) => f.endsWith(".js")) ?? "";
-    const routesFile = assets.find((f) => f.startsWith("routes") && f.endsWith(".js")) ?? "";
-    const cssFile = assets.find((f) => f.endsWith(".css")) ?? "";
-
-    html = `<!DOCTYPE html>
+  const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -87,8 +62,6 @@ async function main() {
   ${jsFile ? `<script type="module" src="/assets/${jsFile}"></script>` : ""}
 </body>
 </html>`;
-    console.log("✓ Generated static index.html shell (SSR fallback)");
-  }
 
   // 5. Write index.html
   await writeFile(path.join(dist, "index.html"), html, "utf8");

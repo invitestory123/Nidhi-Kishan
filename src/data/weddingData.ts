@@ -112,7 +112,7 @@ export const WEDDING_DATA = {
       isoEnd: "2026-12-09T23:30:00+05:30",
       venueName: "Beside SPIPA Training Center, Prahladnagar",
       venueDetail: "Beside SPIPA Training Center, Prahladnagar Corporate Road, Ahmedabad",
-      venueCategory: "pre-wedding",
+      venueCategory: "pre-wedding" as const,
       mapLink: "https://maps.app.goo.gl/ZDTHHqMg21Pw7FZE6?g_st=iw",
       dressCode: "Traditional Glamour / Gujarati Chaniya Choli & Kurta",
       shlokaOrPoetry: {
@@ -132,7 +132,7 @@ export const WEDDING_DATA = {
       isoEnd: "2026-12-10T14:00:00+05:30",
       venueName: "Beside SPIPA Training Center, Prahladnagar",
       venueDetail: "Beside SPIPA Training Center, Prahladnagar Corporate Road, Ahmedabad",
-      venueCategory: "pre-wedding",
+      venueCategory: "pre-wedding" as const,
       mapLink: "https://maps.app.goo.gl/ZDTHHqMg21Pw7FZE6?g_st=iw",
       dressCode: "Festive Indian Ethnic / Pastels & Yellows",
       subEvents: [
@@ -178,7 +178,7 @@ export const WEDDING_DATA = {
       isoEnd: "2026-12-11T23:00:00+05:30",
       venueName: "Saptapadi Party Plot",
       venueDetail: "Saptapadi Party Plot, Opposite Sudarshan Homes, Behind Shri Bhagwat Vidyapith, Sola, Ahmedabad – 380060",
-      venueCategory: "wedding",
+      venueCategory: "wedding" as const,
       mapLink: "https://maps.app.goo.gl/mDkeifmT9MkqJYKe6?g_st=iw",
       dressCode: "Royal Traditional / Grand Wedding Attire",
       subEvents: [

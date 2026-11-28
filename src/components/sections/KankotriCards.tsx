@@ -132,7 +132,7 @@ const CARDS: KankotriCardItem[] = [
 
 export function KankotriCards() {
   const [activeIdx, setActiveIdx] = useState(0);
-  const card = CARDS[activeIdx];
+  const card = CARDS[activeIdx] ?? CARDS[0]!;
 
   const handlePrev = () => {
     setActiveIdx((prev) => (prev > 0 ? prev - 1 : CARDS.length - 1));
@@ -188,7 +188,7 @@ export function KankotriCards() {
                   : "border border-gold/30 bg-black/30 text-gold-soft/80 hover:border-gold/60",
               )}
             >
-              {c.titleGujarati.split("&")[0].trim()}
+              {c.titleGujarati.split("&")[0]?.trim()}
             </button>
           ))}
         </div>

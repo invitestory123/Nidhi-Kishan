@@ -28,7 +28,7 @@ export function PushpaVarsha() {
     ];
 
     const newPetals: Petal[] = Array.from({ length: count }, (_, i) => {
-      const c = colors[i % colors.length];
+      const c = colors[i % colors.length] ?? colors[0]!;
       return {
         id: Date.now() + i,
         x: Math.random() * 96 + 2,

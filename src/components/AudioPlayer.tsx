@@ -159,7 +159,7 @@ export function AudioPlayer({ visible }: { visible: boolean }) {
         ga, pa, highSa, ni, highSa, pa, ga, re, sa,
       ];
       timerRef.current = window.setInterval(() => {
-        const note = melody[step % melody.length];
+        const note = melody[step % melody.length] ?? 0;
         playNote(note, 0.7, "shehnai");
         if (step % 6 === 0) playBell(1175);
         step++;
@@ -181,7 +181,7 @@ export function AudioPlayer({ visible }: { visible: boolean }) {
         ga, tivraMa, pa, ga, re, sa,
       ];
       timerRef.current = window.setInterval(() => {
-        const note = fluteMelody[step % fluteMelody.length];
+        const note = fluteMelody[step % fluteMelody.length] ?? 0;
         playNote(note, 0.9, "flute");
         if (step % 4 === 0) playBell(1046.5);
         step++;
