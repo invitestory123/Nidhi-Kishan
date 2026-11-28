@@ -2,25 +2,48 @@
 /**
  * postbuild.mjs
  *
- * Copies the static assets from .output/public into dist/ and generates a
- * minimal index.html shell so the InviteStory publisher can find the output.
- *
- * Run after `vite build`:
- *   node postbuild.mjs
+ * Copies the static assets from .output/public into dist/ and captures the
+ * full pre-rendered HTML from the Nitro SSR server into dist/index.html so that
+ * static hosting platforms (like InviteStory publisher) can serve the full site.
  */
 
-import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
-import { createServer } from "node:http";
+import { cp, mkdir, rm, readFile, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { existsSync } from "node:fs";
+import { spawn } from "node:child_process";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const outputPublic = path.join(__dirname, ".output", "public");
+const serverEntry = path.join(__dirname, ".output", "server", "index.mjs");
 const dist = path.join(__dirname, "dist");
 
+async function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function fetchWithRetry(url, maxAttempts = 15, interval = 300) {
+  for (let i = 0; i < maxAttempts; i++) {
+    try {
+      const res = await fetch(url);
+      if (res.ok) {
+        return await res.text();
+      }
+    } catch {
+      // Server not ready yet
+    }
+    await sleep(interval);
+  }
+  return null;
+}
+
 async function main() {
-  // 1. Create dist/ folder
+  console.log("▶ Running postbuild...");
+
+  // 1. Clean and recreate dist/ folder
+  if (existsSync(dist)) {
+    await rm(dist, { recursive: true, force: true });
+  }
   await mkdir(dist, { recursive: true });
 
   // 2. Copy all static assets from .output/public → dist/
@@ -32,15 +55,47 @@ async function main() {
     process.exit(1);
   }
 
-  // 3. Generate static index.html shell with hashed asset links from dist/assets
-  const { readdir } = await import("node:fs/promises");
-  const assets = await readdir(path.join(dist, "assets"));
-  const jsFile = assets.find((f) => f.startsWith("index") && f.endsWith(".js")) ??
-                 assets.find((f) => f.endsWith(".js")) ?? "";
-  const routesFile = assets.find((f) => f.startsWith("routes") && f.endsWith(".js")) ?? "";
-  const cssFile = assets.find((f) => f.endsWith(".css")) ?? "";
+  // 3. Capture SSR rendered HTML from Nitro server
+  let html = null;
+  const PORT = "39148";
 
-  const html = `<!DOCTYPE html>
+  if (existsSync(serverEntry)) {
+    console.log(`▶ Starting temporary SSR server on port ${PORT}...`);
+    const serverProc = spawn("node", [serverEntry], {
+      env: { ...process.env, PORT, NODE_ENV: "production" },
+      stdio: "pipe",
+    });
+
+    try {
+      html = await fetchWithRetry(`http://127.0.0.1:${PORT}/`);
+      if (html) {
+        console.log(`✓ Pre-rendered full SSR HTML captured (${html.length} bytes)`);
+      }
+    } catch (err) {
+      console.warn("⚠ Failed to fetch from SSR server:", err.message);
+    } finally {
+      serverProc.kill("SIGTERM");
+      // Safety kill
+      setTimeout(() => {
+        try {
+          serverProc.kill("SIGKILL");
+        } catch {
+          // ignore
+        }
+      }, 500);
+    }
+  }
+
+  // 4. Fallback if SSR capture failed
+  if (!html) {
+    console.warn("⚠ Fallback: generating static HTML shell...");
+    const { readdir } = await import("node:fs/promises");
+    const assets = await readdir(path.join(dist, "assets"));
+    const jsFile = assets.find((f) => f.startsWith("index") && f.endsWith(".js")) ?? "";
+    const routesFile = assets.find((f) => f.startsWith("routes") && f.endsWith(".js")) ?? "";
+    const cssFile = assets.find((f) => f.endsWith(".css")) ?? "";
+
+    html = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -49,8 +104,6 @@ async function main() {
   <meta name="description" content="Digital Wedding Invitation for Kishan &amp; Nidhi (Shona), 9-10-11 December 2026 in Ahmedabad." />
   <meta property="og:title" content="Kishan &amp; Nidhi &#8212; Wedding Invitation" />
   <meta property="og:description" content="You are cordially invited to celebrate the wedding of Kishan &amp; Nidhi, 9-10-11 December 2026 in Ahmedabad." />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Marcellus&family=Noto+Serif+Gujarati:wght@400;600;700&display=swap" />
@@ -62,11 +115,13 @@ async function main() {
   ${jsFile ? `<script type="module" src="/assets/${jsFile}"></script>` : ""}
 </body>
 </html>`;
+  }
 
-  // 5. Write index.html
+  // 5. Write dist/index.html
   await writeFile(path.join(dist, "index.html"), html, "utf8");
-  console.log("✓ dist/index.html written");
-  console.log("✓ dist/ is ready for the InviteStory publisher.");
+  console.log("✓ dist/index.html successfully written!");
+  console.log("✓ dist/ is ready for static deployment / InviteStory publisher.");
+  process.exit(0);
 }
 
 main().catch((err) => {
