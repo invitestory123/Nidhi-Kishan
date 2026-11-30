@@ -60,7 +60,7 @@ export const WEDDING_DATA = {
     sangeetISO: "2026-12-09T18:30:00+05:30",
     ritualsISO: "2026-12-10T07:30:00+05:30",
     dateRangeDisplay: "9 · 10 · 11 December 2026",
-    city: "Ahmedabad, Gujarat",
+    city: "Ahmedabad, Gujarat, India 🇮🇳",
   },
   spiritualShlokas: [
     {

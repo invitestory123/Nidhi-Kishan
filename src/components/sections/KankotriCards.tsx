@@ -14,6 +14,7 @@ interface AestheticEventItem {
   venueAddress: string;
   mapLink: string;
   imageSrc: string;
+  galleryImages?: { src: string; caption: string; tag: string }[];
   description: string;
   highlights: string[];
 }
@@ -49,6 +50,18 @@ const EVENTS: AestheticEventItem[] = [
     venueAddress: "Beside SPIPA Training Center, Prahladnagar Corporate Road, Ahmedabad",
     mapLink: "https://maps.app.goo.gl/ZDTHHqMg21Pw7FZE6?g_st=iw",
     imageSrc: "/events/rituals.jpg",
+    galleryImages: [
+      {
+        src: "/events/rituals.jpg",
+        caption: "Rangon Me Ranga Hua Pyaar",
+        tag: "Haldi Celebration",
+      },
+      {
+        src: "/events/rituals_decor.jpg",
+        caption: "Sacred Mandap & Floral Decor",
+        tag: "Mandap Muhurat",
+      },
+    ],
     description:
       "Sacred morning Vedic rituals invoking Lord Ganesha, followed by the joyful Haldi ceremony filled with auspicious turmeric, yellow blooms, and endless love.",
     highlights: [
@@ -80,7 +93,17 @@ const EVENTS: AestheticEventItem[] = [
 
 export function KankotriCards() {
   const [activeIdx, setActiveIdx] = useState(0);
+  const [galleryIndices, setGalleryIndices] = useState<Record<string, number>>({});
   const currentEvent = EVENTS[activeIdx] ?? EVENTS[0]!;
+
+  const hasMultipleImages = Boolean(currentEvent.galleryImages && currentEvent.galleryImages.length > 1);
+  const activeGalleryIdx = galleryIndices[currentEvent.id] ?? 0;
+  const currentImage = hasMultipleImages
+    ? currentEvent.galleryImages![activeGalleryIdx]?.src ?? currentEvent.imageSrc
+    : currentEvent.imageSrc;
+  const currentCaption = hasMultipleImages
+    ? currentEvent.galleryImages![activeGalleryIdx]?.caption ?? currentEvent.theme
+    : currentEvent.theme;
 
   const handlePrev = () => {
     setActiveIdx((prev) => (prev > 0 ? prev - 1 : EVENTS.length - 1));
@@ -160,20 +183,68 @@ export function KankotriCards() {
               <div className="grid gap-8 md:grid-cols-12 items-center">
                 {/* Left Column: Event Aesthetic Poster */}
                 <div className="md:col-span-5 flex flex-col items-center">
-                  <div className="relative w-full aspect-square overflow-hidden rounded-2xl border-2 border-gold/50 shadow-2xl bg-black/40 group">
+                  <div
+                    onClick={() => {
+                      if (hasMultipleImages) {
+                        setGalleryIndices((prev) => ({
+                          ...prev,
+                          [currentEvent.id]:
+                            ((prev[currentEvent.id] ?? 0) + 1) % currentEvent.galleryImages!.length,
+                        }));
+                      }
+                    }}
+                    className={cn(
+                      "relative w-full aspect-square overflow-hidden rounded-2xl border-2 border-gold/50 shadow-2xl bg-black/40 group",
+                      hasMultipleImages && "cursor-pointer",
+                    )}
+                  >
                     <img
-                      src={currentEvent.imageSrc}
+                      key={currentImage}
+                      src={currentImage}
                       alt={currentEvent.title}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="h-full w-full object-cover transition-all duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none" />
+
+                    {hasMultipleImages && (
+                      <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5 rounded-full border border-gold/50 bg-black/80 backdrop-blur-md px-2.5 py-1 text-[10px] font-serif text-amber-200 shadow-md">
+                        <span>
+                          {activeGalleryIdx + 1} / {currentEvent.galleryImages!.length}
+                        </span>
+                        <span className="text-[9px] text-gold/75">· Tap to switch</span>
+                      </div>
+                    )}
+
                     <div className="absolute bottom-3 inset-x-3 text-center">
-                      <span className="inline-block rounded-full border border-gold/40 bg-black/70 backdrop-blur-sm px-3 py-1 text-[11px] font-serif uppercase tracking-widest text-gold-soft">
-                        {currentEvent.theme}
+                      <span className="inline-block rounded-full border border-gold/40 bg-black/80 backdrop-blur-sm px-3 py-1 text-[11px] font-serif uppercase tracking-widest text-gold-soft shadow">
+                        {currentCaption}
                       </span>
                     </div>
                   </div>
-                  <span className="mt-3 text-[11px] font-serif uppercase tracking-[0.2em] text-gold/70">
+
+                  {hasMultipleImages && (
+                    <div className="mt-2.5 flex items-center justify-center gap-2">
+                      {currentEvent.galleryImages!.map((g, gIdx) => (
+                        <button
+                          key={g.src}
+                          type="button"
+                          onClick={() =>
+                            setGalleryIndices((prev) => ({ ...prev, [currentEvent.id]: gIdx }))
+                          }
+                          className={cn(
+                            "rounded-full px-3 py-1 text-[11px] font-serif transition-all duration-300",
+                            activeGalleryIdx === gIdx
+                              ? "border border-gold bg-gradient-to-r from-[#c59b48] to-[#e5c97f] text-[#0d211a] font-bold shadow-md scale-105"
+                              : "border border-gold/30 bg-black/40 text-gold-soft/80 hover:border-gold/60",
+                          )}
+                        >
+                          {g.tag}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  <span className="mt-2 text-[11px] font-serif uppercase tracking-[0.2em] text-gold/70">
                     {currentEvent.dayLabel}
                   </span>
                 </div>

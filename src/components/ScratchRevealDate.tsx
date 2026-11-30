@@ -87,15 +87,13 @@ export function ScratchRevealDate() {
   return (
     <div className="mt-7 flex flex-col items-center">
       <div
-        className={`scratch-card relative w-[min(92vw,44rem)] overflow-hidden rounded-[1.75rem] border border-gold/50 shadow-2xl transition-all duration-700 ${
-          revealed ? "scratch-card-revealed ring-2 ring-gold/40" : ""
-        }`}
+        className={`scratch-card relative w-[min(92vw,44rem)] overflow-hidden rounded-[1.75rem] border border-gold/50 shadow-2xl transition-all duration-700 ${revealed ? "scratch-card-revealed ring-2 ring-gold/40" : ""
+          }`}
       >
         <div className="relative grid min-h-36 place-items-center bg-gradient-to-b from-[#132c22]/90 to-[#0c1c16]/95 px-8 py-8 text-center sm:min-h-44">
           <Sparkles
-            className={`absolute left-5 top-5 h-4 w-4 text-gold transition-all duration-700 ${
-              revealed ? "rotate-12 scale-125 opacity-100" : "opacity-0"
-            }`}
+            className={`absolute left-5 top-5 h-4 w-4 text-gold transition-all duration-700 ${revealed ? "rotate-12 scale-125 opacity-100" : "opacity-0"
+              }`}
           />
           <div>
             <p className="font-serif text-xs uppercase tracking-[0.3em] text-gold/80 mb-1">
@@ -105,13 +103,12 @@ export function ScratchRevealDate() {
               09 · 10 · 11 Dec 2026
             </p>
             <p className="mt-2 text-xs sm:text-sm font-serif tracking-[0.25em] uppercase text-gold/90 font-medium">
-              Ahmedabad · Gujarat
+              Ahmedabad · Gujarat · India 🇮🇳
             </p>
           </div>
           <Sparkles
-            className={`absolute right-5 bottom-5 h-4 w-4 text-gold transition-all duration-700 ${
-              revealed ? "rotate-45 scale-125 opacity-100" : "opacity-0"
-            }`}
+            className={`absolute right-5 bottom-5 h-4 w-4 text-gold transition-all duration-700 ${revealed ? "rotate-45 scale-125 opacity-100" : "opacity-0"
+              }`}
           />
         </div>
 
@@ -125,9 +122,8 @@ export function ScratchRevealDate() {
           onPointerUp={() => (drawing.current = false)}
           onPointerLeave={() => (drawing.current = false)}
           onClick={reveal}
-          className={`absolute inset-0 h-full w-full cursor-pointer touch-none transition-opacity duration-700 ${
-            revealed ? "pointer-events-none opacity-0" : "opacity-100"
-          }`}
+          className={`absolute inset-0 h-full w-full cursor-pointer touch-none transition-opacity duration-700 ${revealed ? "pointer-events-none opacity-0" : "opacity-100"
+            }`}
         />
       </div>
     </div>

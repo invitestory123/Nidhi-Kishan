@@ -31,7 +31,7 @@ export function LetterH1() {
       <div className="mt-4 flex items-center justify-center gap-3">
         <span className="h-px w-12 bg-gradient-to-r from-transparent to-gold/60" />
         <span className="text-xs uppercase tracking-[0.35em] text-gold font-serif">
-          Ahmedabad · Gujarat
+          Ahmedabad · Gujarat · India 🇮🇳
         </span>
         <span className="h-px w-12 bg-gradient-to-l from-transparent to-gold/60" />
       </div>
