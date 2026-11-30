@@ -25,7 +25,7 @@ const EVENTS: AestheticEventItem[] = [
     title: "Sangeet Sandhya",
     theme: "Music • Dance • Togetherness",
     date: "Wednesday, 9th December 2026",
-    time: "6:30 PM onwards",
+    time: "6:30 PM onwards · Dinner: 7:00 PM – 9:00 PM",
     venueName: "Sarkhej Party Plot",
     venueAddress: "Beside SPIPA Training Center, Prahladnagar Corporate Road, Ahmedabad",
     mapLink: "https://maps.app.goo.gl/ZDTHHqMg21Pw7FZE6?g_st=iw",
@@ -34,7 +34,7 @@ const EVENTS: AestheticEventItem[] = [
       "A magical evening filled with sparkling music, choreographed dance performances, laughter, and heartwarming celebrations as both families unite.",
     highlights: [
       "Musical Performances & Dances",
-      "Graceful Dinner Pause (9:00 PM - Midnight)",
+      "Dinner Service: 7:00 PM – 9:00 PM",
       "Arrive early to celebrate every moment 🥳",
     ],
   },
@@ -69,7 +69,7 @@ const EVENTS: AestheticEventItem[] = [
     mapLink: "https://maps.app.goo.gl/mDkeifmT9MkqJYKe6?g_st=iw",
     imageSrc: "/events/wedding.jpg",
     description:
-      "Two souls taking eternal vows before the sacred Agni. Witness the grand Var Prasthan procession, the holy Hast Melap, and celebrate with the royal wedding dinner.",
+      "Two souls taking eternal vows before the sacred fire. Witness the grand Var Prasthan procession, the holy Hast Melap, and celebrate with the royal wedding dinner.",
     highlights: [
       "Var Prasthan Procession (1:00 PM)",
       "Sacred Hast Melap Ceremony (5:00 PM)",

@@ -86,7 +86,7 @@ export const WEDDING_DATA = {
       title: "Sangeet Sandhya",
       date: "Wednesday, 9th December 2026",
       shortDate: "Wed, 9 Dec 2026",
-      time: "6:30 PM onwards",
+      time: "6:30 PM onwards · Dinner: 7:00 PM – 9:00 PM",
       isoStart: "2026-12-09T18:30:00+05:30",
       isoEnd: "2026-12-09T23:30:00+05:30",
       venueName: "Sarkhej Party Plot",
@@ -98,7 +98,7 @@ export const WEDDING_DATA = {
         sanskritOrGujarati: "Music • Dance • Togetherness",
         translation: "An enchanting evening of musical performances, rhythm, and joyous celebration under the shimmering lights.",
       },
-      specialNote: "To let everyone enjoy the music, performances and celebrations, dinner service will take a graceful pause from 9:00 PM until midnight.\n\nWe kindly request you to arrive early so you don’t miss a moment of the joy, entertainment and celebration 🥳\n\nCome early, celebrate with us, and make memories that last forever! ❤️",
+      specialNote: "Dinner will be served from 7:00 PM to 9:00 PM.\n\nWe kindly request you to arrive early so you don’t miss a moment of the joy, entertainment and celebration 🥳\n\nCome early, celebrate with us, and make memories that last forever! ❤️",
     },
     {
       id: "rituals",
@@ -169,7 +169,7 @@ export const WEDDING_DATA = {
         {
           name: "Hast Melap (Sacred Wedding Ceremony)",
           time: "5:00 PM",
-          note: "The sacred union of hands, saat phere around the holy agni, and exchange of wedding garlands.",
+          note: "The sacred union of hands, saat phere around the holy fire, and exchange of wedding garlands.",
         },
         {
           name: "Dinner (Sacred Wedding Feast)",
@@ -179,7 +179,7 @@ export const WEDDING_DATA = {
       ],
       shlokaOrPoetry: {
         sanskritOrGujarati: "Two Souls • Seven Vows • One Eternal Destiny",
-        translation: "Before the sacred Agni and the loving witness of our dear ones, two hearts pledge eternal vows of love and devotion.",
+        translation: "Before the sacred fire and the loving witness of our dear ones, two hearts pledge eternal vows of love and devotion.",
       },
     },
   ],

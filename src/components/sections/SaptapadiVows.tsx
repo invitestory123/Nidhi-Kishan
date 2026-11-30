@@ -22,7 +22,7 @@ export function SaptapadiVows() {
               Walking Hand-in-Hand Around the Sacred Fire
             </h2>
             <p className="mx-auto mt-3 max-w-2xl font-serif text-sm text-foreground/75 leading-relaxed">
-              Kishan &amp; Nidhi (Krish &amp; Shona) will take seven sacred steps around the holy Agni,
+              Kishan &amp; Nidhi (Krish &amp; Shona) will take seven sacred steps around the holy fire,
               promising lifelong companionship, righteousness, prosperity, and devotion.
               Tap each step to explore its timeless spiritual essence.
             </p>
@@ -46,7 +46,7 @@ export function SaptapadiVows() {
               <span className="grid h-5 w-5 place-items-center rounded-full bg-gold/20 text-[11px] font-bold">
                 {v.step}
               </span>
-              <span>Step {v.step}</span>
+              <span>ફેરો {v.step}</span>
             </button>
           ))}
         </div>
@@ -60,7 +60,7 @@ export function SaptapadiVows() {
                 <div className="relative grid h-16 w-16 place-items-center rounded-full border border-gold/40 bg-gradient-to-t from-amber-600/30 to-red-600/20 shadow-[0_0_30px_rgba(245,158,11,0.3)]">
                   <Flame className="h-8 w-8 text-amber-400 animate-bounce [animation-duration:2s]" />
                   <span className="absolute -bottom-2 text-[10px] font-serif uppercase tracking-widest text-gold-soft/80">
-                    Step {selectedStep} / 7
+                    ફેરો {selectedStep} / 7
                   </span>
                 </div>
               </div>
@@ -96,12 +96,12 @@ export function SaptapadiVows() {
                   onClick={() => setSelectedStep((prev) => Math.max(1, prev - 1))}
                   className="rounded-full border border-gold/30 px-4 py-1.5 text-xs font-serif text-gold-soft disabled:opacity-30 hover:bg-gold/10"
                 >
-                  ← Previous Vow
+                  ← અગાઉનો ફેરો
                 </button>
 
                 <div className="flex items-center gap-1.5 text-xs font-serif text-gold/80">
                   <HeartHandshake className="h-4 w-4 text-gold" />
-                  <span>The Eternal Seven Steps of Union</span>
+                  <span>The Eternal Seven Sacred Vows · પવિત્ર સપ્તપદી</span>
                 </div>
 
                 <button
@@ -110,7 +110,7 @@ export function SaptapadiVows() {
                   onClick={() => setSelectedStep((prev) => Math.min(7, prev + 1))}
                   className="rounded-full border border-gold/30 px-4 py-1.5 text-xs font-serif text-gold-soft disabled:opacity-30 hover:bg-gold/10"
                 >
-                  Next Vow →
+                  આગળનો ફેરો →
                 </button>
               </div>
             </div>
