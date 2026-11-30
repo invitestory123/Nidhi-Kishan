@@ -3,14 +3,20 @@ import { Volume2, VolumeX, Music, Sparkles, Disc3 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type Track = {
-  id: "shehnai" | "vedic" | "flute";
+  id: "shubhaarambh" | "shehnai" | "flute" | "vedic";
   name: string;
   gujaratiName: string;
   description: string;
-  tempo: number;
+  tempo?: number;
 };
 
 const TRACKS: Track[] = [
+  {
+    id: "shubhaarambh",
+    name: "Shubhaarambh (શુભારંભ)",
+    gujaratiName: "હે રંગાઈ જાને રંગમાં... (Festive Shehnai & Dhol)",
+    description: "Original wedding celebration track featuring ecstatic shehnai, dhol beats & Gujarati vocals.",
+  },
   {
     id: "shehnai",
     name: "Mangal Shehnai & Sitar",
@@ -19,30 +25,48 @@ const TRACKS: Track[] = [
     tempo: 120,
   },
   {
-    id: "vedic",
-    name: "Vedic Om & Sacred Tanpura",
-    gujaratiName: "Cosmic 136.1Hz Meditation",
-    description: "Harmonic meditative Om with sacred temple dawn bells",
-    tempo: 60,
-  },
-  {
     id: "flute",
     name: "Divine Bansuri & Melodies",
     gujaratiName: "Classical Flute Harmony",
     description: "Soothing classical flute raga celebrating love and union",
     tempo: 90,
   },
+  {
+    id: "vedic",
+    name: "Vedic Om & Sacred Tanpura",
+    gujaratiName: "Cosmic 136.1Hz Meditation",
+    description: "Harmonic meditative Om with sacred temple dawn bells",
+    tempo: 60,
+  },
 ];
 
 export function AudioPlayer({ visible }: { visible: boolean }) {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [currentTrack, setCurrentTrack] = useState<Track["id"]>("shehnai");
+  const [currentTrack, setCurrentTrack] = useState<Track["id"]>("shubhaarambh");
   const [panelOpen, setPanelOpen] = useState(false);
-  const [volume, setVolume] = useState(0.45);
+  const [volume, setVolume] = useState(0.55);
 
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
   const gainNodeRef = useRef<GainNode | null>(null);
   const timerRef = useRef<number | null>(null);
+  const hasAutoStarted = useRef(false);
+
+  // Auto-play on envelope reveal / user entrance
+  useEffect(() => {
+    if (visible && !hasAutoStarted.current) {
+      hasAutoStarted.current = true;
+      if (audioRef.current && currentTrack === "shubhaarambh") {
+        audioRef.current.volume = volume;
+        audioRef.current
+          .play()
+          .then(() => setIsPlaying(true))
+          .catch(() => {
+            // Autoplay waiting for next user touch/tap
+          });
+      }
+    }
+  }, [visible, volume, currentTrack]);
 
   // Initialize or resume AudioContext
   const getContext = () => {
@@ -130,7 +154,7 @@ export function AudioPlayer({ visible }: { visible: boolean }) {
 
   // Indian classical raga sequence loops (Raga Yaman & Bilawal celebratory notes)
   useEffect(() => {
-    if (!isPlaying) {
+    if (currentTrack === "shubhaarambh" || !isPlaying) {
       if (timerRef.current) {
         window.clearInterval(timerRef.current);
         timerRef.current = null;
@@ -198,20 +222,70 @@ export function AudioPlayer({ visible }: { visible: boolean }) {
 
   // Adjust volume
   useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = volume;
+    }
     if (gainNodeRef.current && audioCtxRef.current) {
       gainNodeRef.current.gain.setTargetAtTime(volume, audioCtxRef.current.currentTime, 0.05);
     }
   }, [volume]);
 
   const togglePlay = () => {
-    getContext();
-    setIsPlaying(!isPlaying);
+    if (currentTrack === "shubhaarambh") {
+      if (!audioRef.current) return;
+      if (isPlaying) {
+        audioRef.current.pause();
+        setIsPlaying(false);
+      } else {
+        audioRef.current.volume = volume;
+        audioRef.current
+          .play()
+          .then(() => setIsPlaying(true))
+          .catch(() => {});
+      }
+    } else {
+      getContext();
+      setIsPlaying(!isPlaying);
+    }
+  };
+
+  const selectTrack = (trackId: Track["id"]) => {
+    setCurrentTrack(trackId);
+    if (trackId === "shubhaarambh") {
+      if (timerRef.current) {
+        window.clearInterval(timerRef.current);
+        timerRef.current = null;
+      }
+      if (audioRef.current) {
+        audioRef.current.volume = volume;
+        audioRef.current
+          .play()
+          .then(() => setIsPlaying(true))
+          .catch(() => {});
+      }
+    } else {
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
+      getContext();
+      setIsPlaying(true);
+    }
   };
 
   if (!visible) return null;
 
   return (
     <>
+      {/* Hidden audio element for high-quality studio track */}
+      <audio
+        ref={audioRef}
+        src="/audio/shubhaarambh.mp3"
+        loop
+        preload="auto"
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+      />
+
       {/* Floating Audio Controller */}
       <div className="fixed bottom-5 left-5 z-40 flex items-center gap-2">
         <button
@@ -250,10 +324,10 @@ export function AudioPlayer({ visible }: { visible: boolean }) {
         >
           <Music className="h-3.5 w-3.5 text-gold" />
           <span className="hidden sm:inline">
-            {isPlaying ? "Music Playing" : "Spiritual Music"}
+            {isPlaying ? "Music Playing" : "Wedding Music"}
           </span>
-          <span className="text-[10px] text-gold/70">
-            ({TRACKS.find((t) => t.id === currentTrack)?.name.split(" ")[1] ?? "Shehnai"})
+          <span className="text-[10px] text-gold/80 font-medium">
+            ({currentTrack === "shubhaarambh" ? "Shubhaarambh" : TRACKS.find((t) => t.id === currentTrack)?.name.split(" ")[1] ?? "Music"})
           </span>
         </button>
       </div>
@@ -266,8 +340,8 @@ export function AudioPlayer({ visible }: { visible: boolean }) {
               <div className="flex items-center gap-2">
                 <Disc3 className={cn("h-5 w-5 text-gold", isPlaying && "animate-spin")} />
                 <div>
-                  <h3 className="font-display text-xl text-gold-soft">Spiritual Wedding Music</h3>
-                  <p className="text-[11px] text-gold/70 font-serif">Auspicious Instruments &amp; Harmonies</p>
+                  <h3 className="font-display text-xl text-gold-soft">Auspicious Wedding Music</h3>
+                  <p className="text-[11px] text-gold/70 font-serif">Festive Melodies &amp; Sacred Harmonies</p>
                 </div>
               </div>
               <button
@@ -284,13 +358,7 @@ export function AudioPlayer({ visible }: { visible: boolean }) {
                 <button
                   key={track.id}
                   type="button"
-                  onClick={() => {
-                    setCurrentTrack(track.id);
-                    if (!isPlaying) {
-                      getContext();
-                      setIsPlaying(true);
-                    }
-                  }}
+                  onClick={() => selectTrack(track.id)}
                   className={cn(
                     "w-full text-left rounded-xl p-3.5 border transition-all duration-200",
                     currentTrack === track.id
