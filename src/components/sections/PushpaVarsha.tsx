@@ -75,7 +75,7 @@ export function PushpaVarsha() {
         )}
       >
         <Flower2 className="h-4 w-4 animate-spin text-gold-soft [animation-duration:8s]" />
-        <span className="font-medium tracking-wider">પુષ્પવૃષ્ટિ · Shower Blessings</span>
+        <span className="font-medium tracking-wider">Shower Blessings 🌸</span>
         <Sparkles className="h-3.5 w-3.5 text-amber-300" />
       </button>
 

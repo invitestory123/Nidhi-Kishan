@@ -14,21 +14,21 @@ const TRACKS: Track[] = [
   {
     id: "shehnai",
     name: "Mangal Shehnai & Sitar",
-    gujaratiName: "શુભ મંગલ શરણાઈ & સિતાર",
+    gujaratiName: "Auspicious Shehnai Raga",
     description: "Joyful celebratory Indian wedding melody with auspicious chimes",
     tempo: 120,
   },
   {
     id: "vedic",
     name: "Vedic Om & Sacred Tanpura",
-    gujaratiName: "વેદિક ઓમકાર & તાનપુરા",
-    description: "Harmonic 136.1Hz meditative Om with temple dawn bells",
+    gujaratiName: "Cosmic 136.1Hz Meditation",
+    description: "Harmonic meditative Om with sacred temple dawn bells",
     tempo: 60,
   },
   {
     id: "flute",
-    name: "Divine Bansuri & Raas",
-    gujaratiName: "બંસી નાદ & ગરબા તરંગ",
+    name: "Divine Bansuri & Melodies",
+    gujaratiName: "Classical Flute Harmony",
     description: "Soothing classical flute raga celebrating love and union",
     tempo: 90,
   },
@@ -267,7 +267,7 @@ export function AudioPlayer({ visible }: { visible: boolean }) {
                 <Disc3 className={cn("h-5 w-5 text-gold", isPlaying && "animate-spin")} />
                 <div>
                   <h3 className="font-display text-xl text-gold-soft">Spiritual Wedding Music</h3>
-                  <p className="text-[11px] text-gold/70 font-serif">મંગલ વાદ્ય & આધ્યાત્મિક સુર</p>
+                  <p className="text-[11px] text-gold/70 font-serif">Auspicious Instruments &amp; Harmonies</p>
                 </div>
               </div>
               <button

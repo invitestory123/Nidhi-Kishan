@@ -31,8 +31,9 @@
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
   --color-deep: var(--deep);
-  --font-display: "Cormorant Garamond", "Cinzel", serif;
-  --font-body: "Marcellus", "Noto Serif Gujarati", serif;
+  --font-display: "Cinzel Decorative", "Cinzel", "Cormorant Garamond", serif;
+  --font-body: "Marcellus", "Cormorant Garamond", serif;
+  --font-script: "Alex Brush", "Great Vibes", cursive;
 }
 
 :root {
@@ -89,6 +90,14 @@
     font-weight: 300;
     letter-spacing: 0.02em;
   }
+}
+
+@utility font-script {
+  font-family: "Alex Brush", "Great Vibes", cursive;
+}
+
+@utility font-fancy {
+  font-family: "Cinzel Decorative", "Cinzel", "Cormorant Garamond", serif;
 }
 
 @utility gold-text {

@@ -105,7 +105,7 @@ export function ScratchRevealDate() {
               09 · 10 · 11 Dec 2026
             </p>
             <p className="mt-2 text-xs sm:text-sm font-serif tracking-[0.25em] uppercase text-gold/90 font-medium">
-              Saptapadi &amp; Prahladnagar · Ahmedabad
+              Sarkhej &amp; Saptapadi · Ahmedabad
             </p>
           </div>
           <Sparkles

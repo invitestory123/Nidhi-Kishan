@@ -1,18 +1,18 @@
 import { Letters } from "@/hooks/use-letters";
 
 /**
- * Headline for Kishan & Nidhi (Shona).
- * Rendered with sparkling gold typography and Gujarati script subtitle.
+ * Headline for Kishan & Nidhi.
+ * Rendered with sparkling gold royal typography and elegant script nicknames.
  */
 export function LetterH1() {
   return (
     <div className="mt-4 text-center">
-      <p className="font-serif text-xs sm:text-sm tracking-[0.3em] uppercase text-gold/80 mb-2 font-medium">
-        ॥ શ્રી ગણેશાય નમઃ ॥
+      <p className="font-serif text-xs sm:text-sm tracking-[0.35em] uppercase text-gold/80 mb-2 font-medium">
+        With the Divine Grace of the Almighty &amp; Our Families
       </p>
 
       <h1
-        className="font-display text-5xl leading-none gold-text sm:text-7xl md:text-8xl tracking-tight"
+        className="font-display font-fancy text-5xl leading-none gold-text sm:text-7xl md:text-8xl tracking-tight"
         style={{ opacity: 1 }}
       >
         <Letters text="Kishan" />
@@ -22,8 +22,8 @@ export function LetterH1() {
         <Letters text="Nidhi" />
       </h1>
 
-      <p className="mt-3 font-serif text-base sm:text-lg text-gold-soft/90 italic tracking-wide">
-        (Shona · શોના)
+      <p className="mt-3 font-script text-3xl sm:text-4xl text-amber-200/90 tracking-wide drop-shadow-sm">
+        (Krish) <span className="font-serif text-lg text-gold-soft/60 mx-1.5 italic">&amp;</span> (Shona)
       </p>
 
       <div className="mt-4 flex items-center justify-center gap-3">

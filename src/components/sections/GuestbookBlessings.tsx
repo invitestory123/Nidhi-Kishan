@@ -19,7 +19,7 @@ const DEFAULT_BLESSINGS: Blessing[] = [
     id: "1",
     name: "Mehta & Parikh Family",
     relation: "Family",
-    message: "કિશન અને નિધિ (શોના) ને લગ્નજીવનની અનંત શુભકામનાઓ! સદા સુખી અને આનંદમય રહો. વડીલોના ખૂબ ખૂબ આશીર્વાદ!",
+    message: "Heartfelt congratulations to Kishan & Nidhi (Krish & Shona) on your sacred union! May your journey be filled with eternal joy, prosperity, and love. Blessings from elders!",
     timeDisplay: "Auspicious Blessing",
     likes: 18,
   },
@@ -35,7 +35,7 @@ const DEFAULT_BLESSINGS: Blessing[] = [
     id: "3",
     name: "Shah Family",
     relation: "Well-wishers",
-    message: "સપ્તપદીના પવિત્ર સાત ફેરા આપ બંનેના જીવનમાં અખંડ પ્રેમ, સમૃદ્ધિ અને પરસ્પર સમર્પણ લાવે એવી હૃદયપૂર્વક પ્રાર્થના. ખૂબ ખૂબ અભિનંદન!",
+    message: "Wishing Kishan and Nidhi a lifetime of unwavering love, happiness, and harmony as you begin this beautiful new sacred chapter together. Congratulations!",
     timeDisplay: "Auspicious Blessing",
     likes: 15,
   },
@@ -100,8 +100,8 @@ export function GuestbookBlessings() {
     <section data-section="blessings" className="relative px-6 py-28 overflow-hidden bg-[#091a13]">
       <div className="relative mx-auto max-w-5xl">
         <SectionHeader
-          eyebrow="Blessings & Wishes · શુભકામનાઓ"
-          title="Shower Your Love on Kishan & Shona"
+          eyebrow="Blessings &amp; Well Wishes"
+          title="Shower Your Love on Kishan &amp; Nidhi"
           className="mx-auto max-w-2xl text-center"
         />
 
@@ -130,7 +130,7 @@ export function GuestbookBlessings() {
               <span>Write a Blessing</span>
             </h3>
             <p className="mt-1 text-xs text-foreground/70 font-serif">
-              તમારા મંગલ આશીર્વાદ અને શુભેચ્છાઓ પાઠવો
+              Share your heartfelt blessings and warm wishes
             </p>
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">

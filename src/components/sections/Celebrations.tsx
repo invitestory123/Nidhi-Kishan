@@ -9,7 +9,7 @@ function buildGoogleCalendarUrl(e: WeddingEvent) {
   const cleanStart = e.isoStart.replace(/[-:]/g, "").replace(/\+0530/, "");
   const cleanEnd = e.isoEnd.replace(/[-:]/g, "").replace(/\+0530/, "");
   const details = encodeURIComponent(
-    `${e.title} (${e.gujaratiTitle})\n\nKishan & Nidhi (Shona) Wedding Celebrations\n\nVenue: ${e.venueDetail}\n\nGoogle Maps: ${e.mapLink}`,
+    `${e.title}\n\nKishan & Nidhi (Krish & Shona) Wedding Celebrations\n\nVenue: ${e.venueDetail}\n\nGoogle Maps: ${e.mapLink}`,
   );
   const location = encodeURIComponent(e.venueDetail);
   const text = encodeURIComponent(`Kishan & Nidhi Wedding — ${e.title}`);
@@ -32,7 +32,7 @@ function buildIcsContent(e: WeddingEvent) {
     `DTEND:${cleanEnd}`,
     `SUMMARY:Kishan & Nidhi Wedding — ${e.title}`,
     `LOCATION:${e.venueDetail}`,
-    `DESCRIPTION:${e.title} (${e.gujaratiTitle}) - Kishan & Nidhi (Shona) Wedding Celebrations`,
+    `DESCRIPTION:${e.title} - Kishan & Nidhi (Krish & Shona) Wedding Celebrations`,
     "END:VEVENT",
     "END:VCALENDAR",
   ];
@@ -40,14 +40,14 @@ function buildIcsContent(e: WeddingEvent) {
 }
 
 export function Celebrations() {
-  const [expandedId, setExpandedId] = useState<string>("wedding");
+  const [expandedId, setExpandedId] = useState<string>("sangeet");
 
   return (
     <section data-section="celebrations" className="relative px-6 py-28 overflow-hidden bg-[#0c2017]">
       <div className="relative mx-auto max-w-5xl">
         <SectionHeader
-          eyebrow="Wedding Itinerary · મંગલ કાર્યો"
-          title="Functions & Celebrations Schedule"
+          eyebrow="Wedding Itinerary & Functions"
+          title="Celebrations Schedule"
           className="mx-auto max-w-2xl text-center"
         />
 
@@ -123,7 +123,9 @@ function EventItineraryCard({
             <h3 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-gold-soft">
               {event.title}
             </h3>
-            <p className="font-serif text-sm text-gold/90 font-medium">{event.gujaratiTitle}</p>
+            {event.gujaratiTitle && (
+              <p className="font-serif text-sm text-gold/90 font-medium">{event.gujaratiTitle}</p>
+            )}
           </div>
         </div>
 
@@ -150,7 +152,20 @@ function EventItineraryCard({
       {/* Expanded Details Body */}
       {isExpanded && (
         <div className="p-6 sm:p-8 space-y-6 bg-black/20">
-          {/* Poetic verse / shloka */}
+          {/* Special Celebration Note if present (e.g. Sangeet pause & arrive early) */}
+          {event.specialNote && (
+            <div className="rounded-2xl border border-amber-400/40 bg-gradient-to-br from-amber-500/15 via-gold/10 to-amber-900/20 p-5 shadow-inner">
+              <div className="flex items-center gap-2 text-xs font-serif uppercase tracking-widest text-amber-300 font-bold mb-2">
+                <Sparkles className="h-4 w-4 text-amber-400" />
+                <span>Celebration Note</span>
+              </div>
+              <p className="font-serif text-sm sm:text-base text-gold-soft leading-relaxed whitespace-pre-line">
+                {event.specialNote}
+              </p>
+            </div>
+          )}
+
+          {/* Poetic verse / highlight */}
           {event.shlokaOrPoetry && (
             <div className="rounded-2xl border border-gold/20 bg-gradient-to-r from-gold/10 via-transparent to-gold/10 p-5 text-center">
               <p className="font-serif text-base sm:text-lg text-gold-soft font-semibold italic">
@@ -162,7 +177,7 @@ function EventItineraryCard({
             </div>
           )}
 
-          {/* Sub-events timeline (especially for Rituals and Wedding Day) */}
+          {/* Sub-events timeline (Rituals, Haldi, Wedding Day) */}
           {event.subEvents && (
             <div className="space-y-3">
               <p className="text-xs font-serif uppercase tracking-widest text-gold/80">
@@ -182,11 +197,8 @@ function EventItineraryCard({
                         {sub.time}
                       </span>
                     </div>
-                    {sub.gujaratiName && (
-                      <p className="mt-1 text-xs text-gold/70 font-serif">{sub.gujaratiName}</p>
-                    )}
                     {sub.note && (
-                      <p className="mt-1.5 text-xs text-foreground/70 font-serif leading-relaxed">
+                      <p className="mt-2 text-xs text-foreground/75 font-serif leading-relaxed">
                         {sub.note}
                       </p>
                     )}

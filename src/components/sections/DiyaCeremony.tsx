@@ -119,10 +119,10 @@ export function DiyaCeremony() {
     >
       <div aria-hidden className="diya-ambient absolute inset-0 -z-10 opacity-0" />
       <p className="font-serif text-[0.65rem] uppercase tracking-[0.4em] text-gold/80">
-        શુભ મંગલ દીપ · Sacred Light Ceremony
+        Sacred Flame &amp; Eternal Blessings
       </p>
       <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-gold-soft">
-        Offer a Flame of Blessings for Kishan &amp; Shona
+        Offer a Flame of Blessings for Kishan &amp; Nidhi
       </h2>
 
       <div className={cn("relative mx-auto mt-8 h-56 w-56", holding && "diya-holding")}>

@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { Flame, Sparkles, HeartHandshake, CheckCircle2 } from "lucide-react";
+import { Flame, Sparkles, HeartHandshake } from "lucide-react";
 import { WEDDING_DATA } from "@/data/weddingData";
 import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
 
 export function SaptapadiVows() {
   const [selectedStep, setSelectedStep] = useState(1);
-  const vow = WEDDING_DATA.saptapadiVows.find((v) => v.step === selectedStep)!;
+  const vow = WEDDING_DATA.saptapadiVows.find((v) => v.step === selectedStep) ?? WEDDING_DATA.saptapadiVows[0]!;
 
   return (
     <section data-section="saptapadi-vows" className="relative px-6 py-28 overflow-hidden bg-gradient-to-b from-[#0a1b15] via-[#0d261e] to-[#0a1b15]">
@@ -15,16 +15,16 @@ export function SaptapadiVows() {
           <div className="text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1 text-xs font-serif uppercase tracking-widest text-gold-soft">
               <Flame className="h-3.5 w-3.5 text-amber-400 animate-pulse" />
-              <span>સપ્તપદી સંકલ્પ · The Seven Sacred Vows</span>
+              <span>Sacred Wedding Ritual · The Seven Sacred Vows</span>
               <Flame className="h-3.5 w-3.5 text-amber-400 animate-pulse" />
             </span>
             <h2 className="mt-4 font-display text-3xl sm:text-5xl font-bold text-gold-soft">
               Walking Hand-in-Hand Around the Sacred Fire
             </h2>
             <p className="mx-auto mt-3 max-w-2xl font-serif text-sm text-foreground/75 leading-relaxed">
-              At the sacred grounds of <strong>Saptapadi Party Plot</strong>, Kishan &amp; Nidhi (Shona)
-              will take seven sacred steps around the holy agni, promising lifelong companionship,
-              dharma, and love. Tap each step to discover its timeless spiritual essence.
+              Kishan &amp; Nidhi (Krish &amp; Shona) will take seven sacred steps around the holy Agni,
+              promising lifelong companionship, righteousness, prosperity, and devotion.
+              Tap each step to explore its timeless spiritual essence.
             </p>
           </div>
         </Reveal>
@@ -46,7 +46,7 @@ export function SaptapadiVows() {
               <span className="grid h-5 w-5 place-items-center rounded-full bg-gold/20 text-[11px] font-bold">
                 {v.step}
               </span>
-              <span>ફેરો {v.step}</span>
+              <span>Step {v.step}</span>
             </button>
           ))}
         </div>
@@ -68,29 +68,22 @@ export function SaptapadiVows() {
               {/* Sanskrit Mantra */}
               <div className="text-center">
                 <p className="font-serif text-xs uppercase tracking-[0.25em] text-gold/70">
-                  ॥ પવિત્ર મંત્ર ॥
+                  Sacred Sanskrit Mantra
                 </p>
                 <h3 className="mt-2 font-display text-2xl sm:text-4xl font-bold text-gold-soft">
                   {vow.sanskrit}
                 </h3>
               </div>
 
-              {/* Gujarati Meaning */}
+              {/* English Essence */}
               <div className="mt-6 rounded-2xl border border-gold/25 bg-black/30 p-5 text-center">
-                <p className="text-xs uppercase tracking-widest text-gold/80 font-serif mb-1">
-                  ગુજરાતી ભાવાર્થ (Gujarati Essence)
+                <p className="text-xs uppercase tracking-widest text-gold/80 font-serif mb-1 font-semibold">
+                  Sacred Vow Essence
                 </p>
-                <p className="font-serif text-base sm:text-lg text-gold-soft font-semibold leading-relaxed">
-                  {vow.gujarati}
-                </p>
-              </div>
-
-              {/* English Explanation */}
-              <div className="mt-5 text-center">
-                <p className="font-display text-lg text-foreground/90 font-medium italic">
+                <p className="font-display text-lg sm:text-xl text-gold-soft font-semibold leading-relaxed italic">
                   “{vow.english}”
                 </p>
-                <p className="mt-2 font-serif text-sm text-foreground/70 leading-relaxed max-w-xl mx-auto">
+                <p className="mt-3 font-serif text-sm text-foreground/80 leading-relaxed max-w-xl mx-auto">
                   {vow.meaning}
                 </p>
               </div>
@@ -108,7 +101,7 @@ export function SaptapadiVows() {
 
                 <div className="flex items-center gap-1.5 text-xs font-serif text-gold/80">
                   <HeartHandshake className="h-4 w-4 text-gold" />
-                  <span>સપ્તપદીના પવિત્ર સાત વચનો</span>
+                  <span>The Eternal Seven Steps of Union</span>
                 </div>
 
                 <button

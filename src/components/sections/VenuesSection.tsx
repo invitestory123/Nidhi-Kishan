@@ -17,7 +17,7 @@ export function VenuesSection() {
 
       <div className="relative mx-auto max-w-6xl">
         <SectionHeader
-          eyebrow="Venues & Directions · સ્થળ નિર્દેશ"
+          eyebrow="Venues & Directions"
           title="The Sacred Grounds of Our Celebration"
           className="mx-auto max-w-2xl text-center"
         />
@@ -29,16 +29,16 @@ export function VenuesSection() {
 
         {/* Venues Grid */}
         <div className="mt-16 grid gap-10 lg:grid-cols-2">
-          {/* Saptapadi Party Plot - CROWN FEATURED VENUE */}
-          <VenueCard
-            venue={WEDDING_DATA.venues.find((v) => v.id === "saptapadi")!}
-            isFeatured={true}
-          />
-
-          {/* Pre-Wedding Venue - ADDRESS EMPHASIZED, SARKHEJ NAME MINIMIZED */}
+          {/* Sarkhej Party Plot - SANGEET & VEDIC RITUALS VENUE */}
           <VenueCard
             venue={WEDDING_DATA.venues.find((v) => v.id === "sarkhej")!}
             isFeatured={false}
+          />
+
+          {/* Saptapadi Party Plot - WEDDING DAY VENUE */}
+          <VenueCard
+            venue={WEDDING_DATA.venues.find((v) => v.id === "saptapadi")!}
+            isFeatured={true}
           />
         </div>
       </div>
@@ -58,7 +58,7 @@ function VenueCard({ venue, isFeatured }: { venue: VenueInfo; isFeatured: boolea
     setDownloading(true);
     try {
       await downloadBrandedQrCard({
-        venueTitle: isFeatured ? "Saptapadi Party Plot (Wedding Venue)" : "Pre-Wedding Ceremonies Venue",
+        venueTitle: venue.title,
         venueName: venue.venueNameDisplay,
         addressLines: venue.addressLines,
         googleMapsUrl: venue.googleMapUrl,
@@ -77,22 +77,27 @@ function VenueCard({ venue, isFeatured }: { venue: VenueInfo; isFeatured: boolea
         className={cn(
           "relative h-full flex flex-col justify-between rounded-3xl p-6 sm:p-8 backdrop-blur-md transition-all duration-300",
           isFeatured
-            ? "border-2 border-gold/60 bg-gradient-to-b from-[#18392d]/90 to-[#10271f]/95 shadow-[0_20px_50px_rgba(212,175,55,0.18)] ring-1 ring-gold/30"
-            : "border border-gold/30 bg-gradient-to-b from-[#132d23]/80 to-[#0c1c16]/90 shadow-xl",
+            ? "border-2 border-gold/70 bg-gradient-to-b from-[#18392d]/90 to-[#10271f]/95 shadow-[0_20px_50px_rgba(212,175,55,0.18)] ring-1 ring-gold/30"
+            : "border border-gold/40 bg-gradient-to-b from-[#132d23]/80 to-[#0c1c16]/90 shadow-xl",
         )}
       >
         {/* Featured Badge */}
-        {isFeatured && (
+        {isFeatured ? (
           <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 rounded-full border border-gold/80 bg-gradient-to-r from-[#c59b48] via-[#e5c97f] to-[#c59b48] px-4 py-1 text-[11px] font-semibold uppercase tracking-widest text-[#0e241c] shadow-md">
             <Crown className="h-3.5 w-3.5" />
             <span>Grand Wedding Day Venue</span>
             <Sparkles className="h-3 w-3" />
           </div>
+        ) : (
+          <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 rounded-full border border-gold/50 bg-[#0d261c] px-4 py-1 text-[11px] font-semibold uppercase tracking-widest text-gold-soft shadow-md">
+            <Sparkles className="h-3.5 w-3.5 text-gold" />
+            <span>Sangeet &amp; Rituals Venue</span>
+          </div>
         )}
 
         <div>
           {/* Header */}
-          <div className="flex items-start justify-between gap-4">
+          <div className="flex items-start justify-between gap-4 mt-2">
             <div>
               <span className="text-[11px] font-serif uppercase tracking-[0.25em] text-gold/80">
                 {venue.subtitle}
@@ -108,18 +113,11 @@ function VenueCard({ venue, isFeatured }: { venue: VenueInfo; isFeatured: boolea
 
           {/* Address lines */}
           <div className="mt-5 rounded-2xl border border-gold/20 bg-black/25 p-4 text-sm leading-relaxed text-foreground/90 font-serif">
-            <p className="text-xs font-semibold uppercase tracking-wider text-gold/80 mb-1">
+            <p className="text-xs font-semibold uppercase tracking-wider text-gold/80 mb-1.5">
               Location &amp; Address:
             </p>
             {venue.addressLines.map((line, idx) => (
-              <p
-                key={idx}
-                className={cn(
-                  line.includes("Sarkhej")
-                    ? "text-[11px] text-muted-foreground/60 italic mt-1"
-                    : "text-foreground/90 font-medium",
-                )}
-              >
+              <p key={idx} className="text-foreground/90 font-medium">
                 {line}
               </p>
             ))}
